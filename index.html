@@ -1,0 +1,155 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Uma Mensagem Para Você</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    font-family: 'Georgia', serif;
+    background: radial-gradient(circle at center,
+        #721b38, #310b1c, #10070d);
+    color: white;
+}
+
+.container {
+    text-align: center;
+    padding: 45px 25px;
+    max-width: 600px;
+    animation: aparecer 2s ease;
+}
+
+.heart {
+    font-size: 65px;
+    animation: pulsar 1.5s infinite;
+    margin-bottom: 25px;
+}
+
+h1 {
+    font-size: clamp(35px, 8vw, 65px);
+    color: #ffb3c8;
+    text-shadow: 0 0 15px #ff477e,
+                 0 0 35px #ff174f;
+    line-height: 1.2;
+    margin-bottom: 25px;
+}
+
+p {
+    font-family: Arial, sans-serif;
+    font-size: 17px;
+    color: #ffd9e4;
+    letter-spacing: 2px;
+}
+
+button {
+    margin-top: 35px;
+    padding: 15px 35px;
+    border: 1px solid #ff9bb8;
+    border-radius: 50px;
+    background: linear-gradient(45deg, #a20d42, #f04479);
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 0 20px #f0447955;
+}
+
+button:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 35px #ff477e;
+}
+
+#mensagem {
+    margin-top: 25px;
+    color: #ffb3c8;
+    font-size: 19px;
+    display: none;
+}
+
+@keyframes pulsar {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.coracao {
+    position: absolute;
+    bottom: -30px;
+    animation: flutuar linear infinite;
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+@keyframes flutuar {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <div class="heart"></div>
+
+    <h1>Para de ser tão gostosa agora!!!</h1>
+
+    <p>É impossível não reparar em você...</p>
+
+    <button onclick="mostrarMensagem()">
+        Clique aqui
+    </button>
+
+    <div id="mensagem">
+        É MUITA GOSTOSURA PRA UMA PESSOA SÓ!!!
+    </div>
+</div>
+
+<script>
+function mostrarMensagem() {
+    document.getElementById("mensagem").style.display = "block";
+}
+
+function criarCoracao() {
+    const coracao = document.createElement("div");
+    coracao.className = "coracao";
+    coracao.innerHTML = "";
+    coracao.style.left = Math.random() * 100 + "vw";
+    coracao.style.fontSize = (15 + Math.random() * 25) + "px";
+    coracao.style.animationDuration = (5 + Math.random() * 6) + "s";
+
+    document.body.appendChild(coracao);
+
+    setTimeout(() => coracao.remove(), 11000);
+}
+
+setInterval(criarCoracao, 400);
+</script>
+
+</body>
+</html>
